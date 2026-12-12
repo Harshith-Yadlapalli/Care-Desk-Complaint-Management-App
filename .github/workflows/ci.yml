@@ -15,9 +15,11 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: |
-            server/package-lock.json
-            client/package-lock.json
-      - run: npm install --prefix server
-      - run: npm install --prefix client
+            backend/package-lock.json
+            frontend/package-lock.json
+            database/package-lock.json
+      - run: npm install --prefix database
+      - run: npm install --prefix backend
+      - run: npm install --prefix frontend
       - run: npm test
       - run: npm run build

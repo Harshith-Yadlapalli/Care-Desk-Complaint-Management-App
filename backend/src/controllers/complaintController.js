@@ -1,4 +1,4 @@
-const Complaint = require('../models/Complaint');
+const Complaint = require('../../../database/models/Complaint');
 
 const asyncHandler = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
 
@@ -12,7 +12,7 @@ const createComplaint = asyncHandler(async (req, res) => {
     return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
   }
 
-  const complaint = await Complaint.create({ name, email, category, subject, description, priority });
+  const complaint = await Complaint.create({ name, email, category, subject, description, priority, user: req.user.id });
   res.status(201).json({ success: true, data: complaint, message: 'Complaint submitted successfully' });
 });
 
@@ -69,4 +69,9 @@ const getStats = asyncHandler(async (req, res) => {
   res.json({ success: true, data: { total, open, resolved, urgent } });
 });
 
-module.exports = { createComplaint, getComplaints, getComplaintByTicket, updateComplaint, deleteComplaint, getStats };
+const getMyComplaints = asyncHandler(async (req, res) => {
+  const complaints = await Complaint.find({ user: req.user.id }).sort({ createdAt: -1 });
+  res.json({ success: true, count: complaints.length, data: complaints });
+});
+
+module.exports = { createComplaint, getComplaints, getComplaintByTicket, updateComplaint, deleteComplaint, getStats, getMyComplaints };

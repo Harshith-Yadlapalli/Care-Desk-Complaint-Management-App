@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const complaintSchema = new mongoose.Schema(
   {
     ticketId: { type: String, unique: true, index: true },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     name: { type: String, required: [true, 'Name is required'], trim: true, maxlength: 80 },
     email: { type: String, required: [true, 'Email is required'], trim: true, lowercase: true, maxlength: 120 },
     category: { type: String, required: [true, 'Category is required'], enum: ['Infrastructure', 'Service', 'Product', 'Billing', 'Other'] },

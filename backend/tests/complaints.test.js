@@ -1,8 +1,13 @@
 const request = require('supertest');
 
+jest.mock('../src/middleware/auth', () => ({
+  protect: (req, res, next) => { req.user = { id: 'test-user-id', role: 'admin' }; next(); },
+  requireAdmin: (req, res, next) => next(),
+}));
+
 const records = [];
 
-jest.mock('../src/models/Complaint', () => ({
+jest.mock('../../database/models/Complaint', () => ({
   create: async (data) => {
     const item = {
       _id: `id-${records.length + 1}`,
