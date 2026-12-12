@@ -1,0 +1,12 @@
+{
+  "name": "complaint-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "server:start": "npm --prefix server start",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test"
+  }
+}
