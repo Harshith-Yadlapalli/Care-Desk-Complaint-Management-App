@@ -83,3 +83,32 @@ test('updates priority and admin response', async () => {
   expect(updated.body.data.status).toBe('Resolved');
   expect(updated.body.data.priority).toBe('Urgent');
 });
+
+test('returns dashboard statistics', async () => {
+  await request(app).post('/api/complaints').send({
+    name: 'Stats User',
+    email: 'stats@example.com',
+    category: 'Product',
+    subject: 'Feature issue',
+    description: 'The feature does not respond correctly.',
+    priority: 'Urgent'
+  });
+  const response = await request(app).get('/api/complaints/stats');
+  expect(response.statusCode).toBe(200);
+  expect(response.body.data.total).toBe(1);
+  expect(response.body.data.open).toBe(1);
+});
+
+test('deletes a complaint', async () => {
+  const created = await request(app).post('/api/complaints').send({
+    name: 'Delete User',
+    email: 'delete@example.com',
+    category: 'Other',
+    subject: 'Remove this record',
+    description: 'This record should be removable by an administrator.',
+    priority: 'Low'
+  });
+  const deleted = await request(app).delete(`/api/complaints/${created.body.data._id}`);
+  expect(deleted.statusCode).toBe(200);
+  expect(deleted.body.success).toBe(true);
+});

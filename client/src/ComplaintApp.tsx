@@ -60,6 +60,16 @@ export default function ComplaintApp() {
     } catch (err) { setError(err instanceof Error ? err.message : 'Update failed') }
   }
 
+  const deleteComplaint = async (id: string, ticketId: string) => {
+    if (!window.confirm(`Delete complaint ${ticketId}?`)) return
+    try {
+      const response = await fetch(`${API}/complaints/${id}`, { method: 'DELETE' })
+      if (!response.ok) throw new Error('Delete failed')
+      setMessage(`Deleted complaint ${ticketId}`)
+      await loadAdmin()
+    } catch (err) { setError(err instanceof Error ? err.message : 'Delete failed') }
+  }
+
   return <main className="app-shell">
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark">C</span><div><strong>CareDesk</strong><small>Complaint Management</small></div></div>
@@ -103,11 +113,12 @@ export default function ComplaintApp() {
       {view === 'admin' && <>
         <div className="stats"><article><span>Total complaints</span><strong>{stats.total}</strong></article><article><span>Open</span><strong>{stats.open}</strong></article><article><span>Resolved</span><strong>{stats.resolved}</strong></article><article className="urgent"><span>Urgent</span><strong>{stats.urgent}</strong></article></div>
         <div className="table-card card"><div className="table-head"><h2>All complaints</h2><button onClick={loadAdmin}>Refresh</button></div>
-          {complaints.length === 0 ? <p className="empty">No complaints found.</p> : <div className="table-scroll"><table><thead><tr><th>Ticket</th><th>Complaint</th><th>Priority</th><th>Status</th><th>Response</th></tr></thead><tbody>
+          {complaints.length === 0 ? <p className="empty">No complaints found.</p> : <div className="table-scroll"><table><thead><tr><th>Ticket</th><th>Complaint</th><th>Priority</th><th>Status</th><th>Response</th><th>Action</th></tr></thead><tbody>
             {complaints.map(item => <tr key={item._id}><td><b>{item.ticketId}</b><small>{item.name}</small></td><td><b>{item.subject}</b><small>{item.category}</small></td>
             <td><select className={`priority-${item.priority.toLowerCase()}`} value={item.priority} onChange={e => updateComplaint(item._id, { priority: e.target.value as Complaint['priority'] })}><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></td>
             <td><select value={item.status} onChange={e => updateComplaint(item._id, { status: e.target.value as Complaint['status'] })}><option>Submitted</option><option>In Review</option><option>Resolved</option><option>Closed</option></select></td>
-            <td><input className="response-input" defaultValue={item.adminResponse} onBlur={e => { if (e.target.value !== item.adminResponse) void updateComplaint(item._id, { adminResponse: e.target.value }) }} placeholder="Write a response..." /></td></tr>)}
+            <td><input className="response-input" defaultValue={item.adminResponse} onBlur={e => { if (e.target.value !== item.adminResponse) void updateComplaint(item._id, { adminResponse: e.target.value }) }} placeholder="Write a response..." /></td>
+            <td><button className="delete-action" onClick={() => deleteComplaint(item._id, item.ticketId)} aria-label={`Delete ${item.ticketId}`}>Delete</button></td></tr>)}
           </tbody></table></div>}
         </div>
       </>}

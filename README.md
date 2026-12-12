@@ -105,25 +105,75 @@ npm --prefix client run preview
 | PATCH | `/api/complaints/:id` | Update status, priority, or response |
 | DELETE | `/api/complaints/:id` | Delete a complaint |
 
-## Code0 AI development experience
-
-The Code0 VS Code Extension was used to support application understanding, component planning, REST API implementation, database integration, debugging, refactoring, and test review.
-
-Specific development activities:
-
-1. **Project scaffolding:** Code0 helped identify the React and Express folder structure and outline the MERN setup. I independently verified package dependencies and ran the generated npm commands.
-2. **Complaint workflow design:** Code0 assisted in breaking submit, track, and admin flows into components and API operations. I verified each workflow in the browser and against the endpoints.
-3. **MongoDB model and API creation:** Code0 helped draft the complaint schema and controller structure. I independently tested validation, enum values, status updates, and error responses.
-4. **Frontend implementation:** Code0 helped produce the dashboard layout and responsive interactions. I manually checked desktop/mobile rendering, form behavior, and API loading states.
-5. **Testing and debugging:** Code0 helped review likely failure points and test coverage. I verified the Jest/Supertest suite using an in-memory MongoDB instance and confirmed API and build results.
-
 ## Known limitations
 
-- The demo does not include authentication or role-based authorization.
-- The admin dashboard is available in the user interface without sign-in protection.
-- MongoDB must be running locally or configured through `MONGO_URI`.
-- Email notification is not implemented.
+- The demo has no authentication or role-based authorization.
+- Anyone who opens the Admin Dashboard can manage local data.
+- MongoDB must run locally or use a valid `MONGO_URI`.
+- Email notifications and file uploads are not included.
+- Jest currently verifies API behavior with isolated model mocks; a separate integration environment should use a real test database.
+
+## Major workflows
+
+### User submission
+1. Open the Submit Complaint view.
+2. Enter name, email, category, priority, subject, and a description of at least ten characters.
+3. Submit the form.
+4. Save the generated `CMP-...` ticket ID.
+
+### Public tracking
+1. Open Track Complaint.
+2. Enter the exact ticket ID.
+3. View status progress, complaint details, priority, category, and administrator response.
+
+### Administrator operations
+1. Open Admin Dashboard.
+2. Review totals for all, open, resolved, and urgent complaints.
+3. Change status or priority using each table dropdown.
+4. Edit the response and move focus away to save it.
+5. Delete a complaint after confirmation.
+
+## Validation and test coverage
+
+The backend validates required values and email format, Mongoose enums, description length, route parameters, duplicate IDs, and cast errors. Supertest verifies health, complaint creation, ticket tracking, invalid submissions, updates, and API success responses. Jest model mocks keep tests isolated and avoid requiring a database process during CI.
+
+```text
+Test Suites: 1 passed
+Tests:       4 passed
+Build:       successful
+```
+
+## Independent implementation understanding
+
+- The React state machine switches between submission, tracking, and administration without unnecessary routing dependencies.
+- A generated ticket ID is stored by Mongoose and used as the public tracking key.
+- Express routes, controllers, models, configuration, and error handling are separated into maintainable modules.
+- MongoDB stores timestamps and status, priority, category, and administrator response fields.
+- The frontend calls REST endpoints using `fetch`, handles loading and API errors, and reloads statistics after updates.
+- CORS restricts browser access to the configured frontend origin.
+
+## Code0 AI development experience
+
+Code0 was used to assist with application understanding and break the problem into implementation areas: React views, Express routes/controllers, Mongoose storage, validation, testing, and documentation. Ideas and generated implementation were independently reviewed rather than accepted blindly.
+
+1. **Architecture planning:** Used Code0 to identify a maintainable `client` and `server` structure. Independently verified folders and package scripts.
+2. **Workflow design:** Used Code0 to divide submission, tracking, and administration into clear frontend states and API operations.
+3. **API and schema work:** Used Code0 to review route/controller/model structure, then independently checked validation, enum values, HTTP status codes, and database operations.
+4. **Frontend development:** Used Code0 to review responsive component structure and feedback states, then manually checked build output and interactions.
+5. **Testing and debugging:** Used Code0 to identify test and startup failure points, then corrected setup, ran Jest/Supertest, and confirmed tests and the production build.
+
+## GitHub submission checklist
+
+- [x] Project repository
+- [x] Complete setup instructions
+- [x] Run and test commands
+- [x] Architecture summary
+- [x] API documentation
+- [x] AI-development experience
+- [x] Known limitations
+- [ ] Add hosted demo link
+- [ ] Add screenshots or GIF demonstration
 
 ## Screenshots
 
-Add screenshots to `screenshots/` and place them here before final submission.
+Place PNG or GIF demonstrations in `screenshots/` and update this section with Markdown image links before submission.
