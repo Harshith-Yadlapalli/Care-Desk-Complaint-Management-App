@@ -109,7 +109,17 @@ The command prompts for the administrator's name and email, then asks for a pass
 
 ## Code0 AI development experience
 
-Code0 was used to assist with architecture planning, authentication, role separation, database integration, debugging, testing, and documentation. Generated suggestions were independently reviewed and verified through builds and tests.
+I used Code0 as an AI development assistant during the development of this project.
+Code0 helped me understand the application requirements, plan the project architecture, generate code suggestions, implement authentication, connect the database, identify errors, and improve the overall application structure.
+I reviewed the generated code, made necessary changes, and verified the implementation through testing and builds.  
+Using Code0 helped me improve my understanding of full-stack development and made the development process more efficient.
+
+## Five Specific Tasks Where I Used Code0
+1. Project Architecture: Used Code0 to plan the frontend, backend, and database folder structure.
+2. Authentication: Used Code0 to implement user login, registration, JWT authentication, and role-based access.
+3. Database Integration: Used Code0 to create MongoDB models and integrate database operations using Mongoose.
+4. Debugging and Error Fixing: Used Code0 to identify errors, troubleshoot API issues, and improve application functionality.
+5. Testing and Documentation: Used Code0 to assist with Jest and Supertest test cases, application builds, and project documentation.
 
 ## Known limitations
 
@@ -133,4 +143,11 @@ Code0 was used to assist with architecture planning, authentication, role separa
 <img width="1120" height="700" alt="Screenshot 2026-12-13 194658" src="https://github.com/user-attachments/assets/86e8b5da-752b-40e4-b149-cc2ec03d5be1" />
 <img width="1120" height="700" alt="Screenshot 2026-12-13 194707" src="https://github.com/user-attachments/assets/a0283b22-d506-4d53-9662-91e40de7ec84" />
 
-
+## Demonstration flow:
+1. Register as a new user.
+2. Log in to the application.
+3. Submit a complaint.
+4. Track the complaint using its ticket ID.
+5. Log in as an administrator.
+6. Update complaint status and priority.
+7. Check the updated complaint information.
