@@ -118,18 +118,7 @@ Code0 was used to assist with architecture planning, authentication, role separa
 - Administrator accounts must be provisioned from the backend host using the private setup command.
 - Real MongoDB integration testing is not included in the isolated Jest suite.
 
-## GitHub submission checklist
+## ScreenShots
 
-- [x] Project repository
-- [x] Complete setup instructions
-- [x] Run and test commands
-- [x] Architecture summary
-- [x] API documentation
-- [x] AI-development experience
-- [x] Known limitations
-- [ ] Add hosted demo link
-- [ ] Add screenshots or GIF demonstration
+<img width="1119" height="658" alt="Screenshot 2026-12-13 154103" src="https://github.com/user-attachments/assets/91f82bd1-7256-4b9b-b92a-c7eeae60a97b" />
 
-## Screenshots
-
-Place PNG or GIF demonstrations in `screenshots/` and update this section with Markdown image links before submission.
