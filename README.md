@@ -1,6 +1,8 @@
 # Complaint Management System
 
-A full-stack MERN application with separate frontend, backend, and database areas.
+The Complaint Management System is a full-stack web application developed using the MERN stack. It allows users to register, log in, submit complaints, and track their complaint status.
+Administrators can manage complaints, update their status and priority, provide responses, and monitor complaints through an admin dashboard.
+The main objective is to make complaint handling simple, organized, and transparent.
 
 ## Project structure
 
@@ -15,22 +17,20 @@ project_mern/
 
 ## Features
 
-- User signup and login, with administrator accounts created through a private setup command
-- JWT authentication and protected API routes
-- User complaint submission and personal complaint dashboard
-- Public ticket tracking
-- Administrator dashboard for status, priority, response, and deletion management
-- MongoDB data persistence and Mongoose validation
-- Responsive React interface
+- User Registration and Login: Users can create accounts and securely log in.
+- JWT Authentication: Protects user accounts and restricted pages.
+- Complaint Submission: Users can submit complaints through the application.
+- Personal Dashboard: Users can view their submitted complaints.
+- Ticket Tracking: Users can track complaint progress using a ticket ID.
+- Admin Dashboard: Administrators can view and manage all complaints.
+- Status Management: Admins can update complaint statuses.
+- Priority Management: Admins can assign complaint priorities.
+- Admin Responses: Administrators can respond to complaints.
+- Responsive Design: Application works across different screen sizes.
 
 ## Technology
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/5ad00a2b-a788-403a-aa6a-e1886f71cfa7" />
 
-- MongoDB and Mongoose
-- Express.js
-- React.js and TypeScript with Vite
-- Node.js
-- JWT and bcryptjs
-- Jest and Supertest
 
 ## Installation
 
