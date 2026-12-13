@@ -121,4 +121,16 @@ Code0 was used to assist with architecture planning, authentication, role separa
 ## ScreenShots
 
 <img width="1119" height="658" alt="Screenshot 2026-12-13 154103" src="https://github.com/user-attachments/assets/91f82bd1-7256-4b9b-b92a-c7eeae60a97b" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 154116" src="https://github.com/user-attachments/assets/58cd5bf6-06e6-4dc2-a5be-430bfcc00278" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 154231" src="https://github.com/user-attachments/assets/e13a0473-6fb8-4156-b4d0-b6eb5b090976" />
+<img width="1088" height="647" alt="Screenshot 2026-12-13 192039" src="https://github.com/user-attachments/assets/5d4910e3-a15c-42f1-89a6-cf47659ba932" />
+<img width="1119" height="691" alt="Screenshot 2026-12-13 192051" src="https://github.com/user-attachments/assets/155fef3d-d9bd-4d98-9876-add54c34933d" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 193127" src="https://github.com/user-attachments/assets/ceb6b9fe-16c3-4a24-a293-d78c5f7c37d7" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 193137" src="https://github.com/user-attachments/assets/9a08826f-37c0-4a4b-9933-82f172f342b8" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 193144" src="https://github.com/user-attachments/assets/23d748a2-4a34-4a1e-a90a-e0f357f35a4a" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 193210" src="https://github.com/user-attachments/assets/b2148796-90b9-4c23-a8ea-662f1e7771b4" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 193754" src="https://github.com/user-attachments/assets/18e60699-f777-4e84-903e-773915679ebe" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 194658" src="https://github.com/user-attachments/assets/86e8b5da-752b-40e4-b149-cc2ec03d5be1" />
+<img width="1120" height="700" alt="Screenshot 2026-12-13 194707" src="https://github.com/user-attachments/assets/a0283b22-d506-4d53-9662-91e40de7ec84" />
+
 
