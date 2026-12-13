@@ -33,7 +33,9 @@ const getComplaints = asyncHandler(async (req, res) => {
 });
 
 const getComplaintByTicket = asyncHandler(async (req, res) => {
-  const complaint = await Complaint.findOne({ ticketId: req.params.ticketId.trim().toUpperCase() });
+  const complaint = await Complaint.findOne({ ticketId: req.params.ticketId.trim().toUpperCase() })
+    .select('ticketId status category subject priority createdAt adminResponse')
+    .lean();
   if (!complaint) return res.status(404).json({ success: false, message: 'Complaint ticket not found' });
   res.json({ success: true, data: complaint });
 });

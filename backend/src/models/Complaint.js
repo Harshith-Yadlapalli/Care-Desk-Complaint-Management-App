@@ -2,7 +2,12 @@ const mongoose = require('mongoose');
 
 const complaintSchema = new mongoose.Schema(
   {
-    ticketId: { type: String, unique: true, index: true },
+    ticketId: {
+      type: String,
+      unique: true,
+      index: true,
+      default: () => `CMP-${Date.now().toString().slice(-8)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+    },
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     name: { type: String, required: [true, 'Name is required'], trim: true, maxlength: 80 },
     email: { type: String, required: [true, 'Email is required'], trim: true, lowercase: true, maxlength: 120 },
@@ -15,12 +20,5 @@ const complaintSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
-complaintSchema.pre('save', function generateTicket(next) {
-  if (!this.ticketId) {
-    this.ticketId = `CMP-${Date.now().toString().slice(-8)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-  }
-  next();
-});
 
 module.exports = mongoose.model('Complaint', complaintSchema);

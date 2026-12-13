@@ -1,9 +1,15 @@
 const mongoose = require('mongoose');
+const crypto = require('crypto');
 
 const complaintSchema = new mongoose.Schema(
   {
-    ticketId: { type: String, unique: true, index: true },
-    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    ticketId: {
+      type: String,
+      unique: true,
+      index: true,
+      default: () => `CMP-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(8).toString('hex').toUpperCase()}`,
+    },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null, index: true },
     name: { type: String, required: [true, 'Name is required'], trim: true, maxlength: 80 },
     email: { type: String, required: [true, 'Email is required'], trim: true, lowercase: true, maxlength: 120 },
     category: { type: String, required: [true, 'Category is required'], enum: ['Infrastructure', 'Service', 'Product', 'Billing', 'Other'] },
@@ -15,12 +21,5 @@ const complaintSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
-complaintSchema.pre('save', function generateTicket(next) {
-  if (!this.ticketId) {
-    this.ticketId = `CMP-${Date.now().toString().slice(-8)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-  }
-  next();
-});
 
 module.exports = mongoose.model('Complaint', complaintSchema);
